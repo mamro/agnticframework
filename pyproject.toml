@@ -1,0 +1,31 @@
+[project]
+name = "agnticframework"
+version = "0.0.0"
+description = "Agentic Frameworks & Software Factory course repo"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = ["agentic-core"]
+
+[tool.uv]
+package = false
+
+[tool.uv.workspace]
+members = ["packages/*"]
+
+[tool.uv.sources]
+agentic-core = { workspace = true }
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.8"]
+
+[tool.pytest.ini_options]
+testpaths = ["packages"]
+markers = ["live: calls a real model API (needs keys in .env; skipped otherwise)"]
+addopts = "-m 'not live'"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
