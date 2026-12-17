@@ -1,0 +1,9 @@
+---
+description: Conventions for the agentic course repo
+alwaysApply: true
+---
+- Use uv for everything: `uv sync`, `uv run pytest`, `uv add --package <member> <dep>`. Never pip.
+- Shared code lives in `packages/`; each framework is its own member under `frameworks/`.
+- Read settings and keys only through `agentic_core.settings.get_settings()`; never hard-code keys.
+- Tests that call real models are marked `@pytest.mark.live`; default `uv run pytest` makes no API calls.
+- This is teaching code: prefer short, explicit code over clever abstractions.
