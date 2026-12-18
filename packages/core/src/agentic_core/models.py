@@ -11,6 +11,15 @@ from dataclasses import dataclass, field
 
 from agentic_core.settings import Provider, Settings, get_settings
 
+# Claude models that support server-side refusal fallbacks (Haiku does not).
+FALLBACK_MODELS = {
+    "claude-fable-5-2",
+    "claude-fable-5-1",
+    "claude-opus-5-5",
+    "claude-opus-5",
+    "claude-sonnet-5-5",
+}
+
 
 class MissingKeyError(RuntimeError):
     """Raised when a provider is used without an API key in .env."""
@@ -55,16 +64,22 @@ def _ask_anthropic(key: str, model: str, prompt: str, system: str | None, max_to
     kwargs: dict = {}
     if system:
         kwargs["system"] = system
-    # Server-side fallbacks: if a safety classifier declines, the API retries on a
-    # suitable fallback model instead of failing the request.
-    response = client.beta.messages.create(
-        model=model,
-        max_tokens=max_tokens,
-        messages=[{"role": "user", "content": prompt}],
-        betas=["server-side-fallback-2026-07-01"],
-        fallbacks="default",
-        **kwargs,
-    )
+    messages = [{"role": "user", "content": prompt}]
+    if model in FALLBACK_MODELS:
+        # Server-side fallbacks: if a safety classifier declines, the API retries on a
+        # suitable fallback model instead of failing the request.
+        response = client.beta.messages.create(
+            model=model,
+            max_tokens=max_tokens,
+            messages=messages,
+            betas=["server-side-fallback-2026-07-01"],
+            fallbacks="default",
+            **kwargs,
+        )
+    else:
+        response = client.messages.create(
+            model=model, max_tokens=max_tokens, messages=messages, **kwargs
+        )
     if response.stop_reason == "refusal":
         raise RefusalError("The model declined this request.")
     return "".join(block.text for block in response.content if block.type == "text")

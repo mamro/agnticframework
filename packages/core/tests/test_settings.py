@@ -7,7 +7,7 @@ def test_defaults_without_keys(monkeypatch):
     s = Settings(_env_file=None)
     assert s.default_provider == "anthropic"
     assert s.configured_providers() == []
-    assert s.model("anthropic") == "claude-opus-5-5"
+    assert s.model("anthropic") == "claude-haiku-5-5"
 
 
 def test_reads_keys_from_env(monkeypatch):

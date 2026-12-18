@@ -24,9 +24,9 @@ class Settings(BaseSettings):
 
     default_provider: Provider = "anthropic"
 
-    anthropic_model: str = "claude-opus-5-5"
-    openai_model: str = "gpt-6.3-astra"
-    gemini_model: str = "gemini-3.8-flash"
+    anthropic_model: str = "claude-haiku-5-5"
+    openai_model: str = "gpt-6-luna"
+    gemini_model: str = "gemini-3.1-flash-lite"
 
     def api_key(self, provider: Provider) -> str | None:
         secret = getattr(self, f"{provider}_api_key")
