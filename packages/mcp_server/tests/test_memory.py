@@ -14,3 +14,9 @@ def test_search_ranks_by_shared_words(tmp_path):
     best = memory.search("safari login browser")[0]
     assert "allow-list" in best["note"]
     assert memory.search("kubernetes") == []
+
+
+def test_punctuation_in_the_query_is_ignored(tmp_path):
+    memory = Memory(tmp_path / "m.json")
+    memory.add("Discount maths lives in shop/cart.py")
+    assert memory.search("cart, discount!")

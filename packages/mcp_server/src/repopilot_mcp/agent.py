@@ -120,6 +120,8 @@ async def post_triage(number: int, triage: Triage, server=None) -> str:
     body = f"**RepoPilot triage**: {triage.label}\n\nFiles: {files}\n\n{triage.plan}"
     async with Client(server or stdio_server()) as session:
         result = await call_mcp(session, "post_comment", {"number": number, "body": body})
+    if result["is_error"]:
+        raise AgentError(f"Posting failed: {result['content']}")
     return result["content"]
 
 
@@ -137,7 +139,11 @@ def main(argv: list[str] | None = None) -> int:
     print("\n".join(triage.trace))
     print(f"\nlabel: {triage.label}\nfiles: {', '.join(triage.files)}\nplan:\n{triage.plan}")
     if args.post:
-        print(asyncio.run(post_triage(args.number, triage)))
+        try:
+            print(asyncio.run(post_triage(args.number, triage)))
+        except AgentError as exc:
+            print(f"RepoPilot stopped: {exc}")
+            return 1
     return 0
 
 

@@ -59,3 +59,10 @@ def test_stdio_server_starts_as_a_subprocess():
 
     result = asyncio.run(go())
     assert "shop/auth.py" in result.content[0].text
+
+
+def test_recall_tells_empty_memory_from_no_match(tmp_path):
+    server = build_server(state_dir=tmp_path)
+    assert call(server, "recall", {"query": "cart"}).content[0].text == "No notes yet."
+    call(server, "remember", {"note": "Discount maths lives in shop/cart.py"})
+    assert "No notes match" in call(server, "recall", {"query": "kubernetes"}).content[0].text

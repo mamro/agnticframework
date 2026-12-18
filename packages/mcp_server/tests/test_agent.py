@@ -102,3 +102,11 @@ def test_live_triage_over_mcp(tmp_path):
         pytest.skip("no anthropic key")
     triage = asyncio.run(run_agent(2, server=build_server(state_dir=tmp_path), settings=s))
     assert triage.label == "bug" and any("cart" in f for f in triage.files)
+
+
+def test_failed_post_is_an_error(tmp_path):
+    from agentic_core.agent import Triage
+
+    (tmp_path / "comments.json").mkdir()  # a folder where the file should be: the write fails
+    with pytest.raises(AgentError, match="Posting failed"):
+        asyncio.run(post_triage(2, Triage("bug", [], "x"), server=build_server(state_dir=tmp_path)))

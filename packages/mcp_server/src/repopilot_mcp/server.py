@@ -61,8 +61,10 @@ def build_server(repo: Path = tools.SAMPLE_REPO, state_dir: Path = STATE_DIR) ->
     @mcp.tool()
     def recall(query: str) -> str:
         """Find notes from earlier runs that match a few keywords."""
+        if not len(memory):
+            return "No notes yet."
         notes = memory.search(query)
-        return "\n".join(f"- {n['note']}" for n in notes) or "No notes yet."
+        return "\n".join(f"- {n['note']}" for n in notes) or "No notes match those keywords."
 
     return mcp
 

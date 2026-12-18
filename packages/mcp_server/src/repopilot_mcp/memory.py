@@ -7,6 +7,7 @@ Long-term memory is this file. The agent decides what to remember and when to re
 from __future__ import annotations
 
 import json
+import re
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -39,7 +40,7 @@ class Memory:
 
     def search(self, query: str, limit: int = 5) -> list[dict]:
         """Rank notes by how many query words they share (newest first on ties)."""
-        words = {w for w in query.lower().split() if len(w) > 2}
+        words = {w for w in re.findall(r"\w+", query.lower()) if len(w) > 2}
         scored = []
         for entry in self._load():
             text = (entry["note"] + " " + " ".join(entry["tags"])).lower()
@@ -48,3 +49,6 @@ class Memory:
                 scored.append((score, entry["id"], entry))
         scored.sort(key=lambda s: (s[0], s[1]), reverse=True)
         return [entry for _, _, entry in scored[:limit]]
+
+    def __len__(self) -> int:
+        return len(self._load())
