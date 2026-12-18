@@ -56,13 +56,15 @@ def run_agent(issue: dict, *, client=None, settings: Settings | None = None, max
     for step in range(1, max_steps + 1):
         response = client.messages.create(
             model=settings.anthropic_model,
-            max_tokens=4000,
+            max_tokens=16000,
             system=SYSTEM,
             tools=TOOLS,
             messages=messages,
         )
         if response.stop_reason == "refusal":
             raise AgentError("The model declined this issue.")
+        if response.stop_reason == "max_tokens":
+            raise AgentError("The reply hit max_tokens before finishing. Raise the limit.")
         messages.append({"role": "assistant", "content": response.content})
 
         calls = [b for b in response.content if b.type == "tool_use"]

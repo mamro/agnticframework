@@ -27,7 +27,7 @@ def search_code(query: str, root: Path = SAMPLE_REPO) -> str:
     for file in sorted(root.rglob("*.py")):
         for n, line in enumerate(file.read_text().splitlines(), start=1):
             if query.lower() in line.lower():
-                hits.append(f"{file.relative_to(root)}:{n}: {line.strip()}")
+                hits.append(f"{file.relative_to(root).as_posix()}:{n}: {line.strip()}")
     return "\n".join(hits[:30]) or "No matches."
 
 

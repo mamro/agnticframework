@@ -58,6 +58,12 @@ def test_stopping_without_submit_is_an_error():
         run_agent(ISSUE, client=client, settings=settings())
 
 
+def test_truncated_reply_is_reported_not_mistaken_for_a_stop():
+    client = ScriptedClient(NS(stop_reason="max_tokens", content=[]))
+    with pytest.raises(AgentError, match="max_tokens"):
+        run_agent(ISSUE, client=client, settings=settings())
+
+
 def test_max_steps_guard():
     loop = NS(stop_reason="tool_use", content=[tool_use("t", "search_code", {"query": "x"})])
     client = ScriptedClient(*[loop] * 3)
