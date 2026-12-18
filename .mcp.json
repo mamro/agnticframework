@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "repopilot": {
+      "command": "uv",
+      "args": ["run", "python", "-m", "repopilot_mcp.server"]
+    }
+  }
+}

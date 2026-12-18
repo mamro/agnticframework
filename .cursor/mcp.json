@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "repopilot": {
+      "command": "uv",
+      "args": ["--directory", "${workspaceFolder}", "run", "python", "-m", "repopilot_mcp.server"]
+    }
+  }
+}

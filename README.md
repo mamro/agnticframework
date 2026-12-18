@@ -17,9 +17,9 @@ uv sync
 # 3. Add your keys
 cp .env.example .env   # then edit .env
 # 4. Check your setup (calls each provider you have a key for)
-uv run agentic-check
+uv run python -m agentic_core.check
 # 5. Run the tests
-uv run pytest
+uv run python -m pytest
 ```
 
 ## Roadmap
