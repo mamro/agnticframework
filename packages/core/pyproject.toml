@@ -12,6 +12,7 @@ dependencies = [
 
 [project.scripts]
 agentic-check = "agentic_core.check:main"
+repopilot = "agentic_core.agent:main"
 
 [build-system]
 requires = ["hatchling"]

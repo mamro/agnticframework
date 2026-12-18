@@ -15,6 +15,7 @@ one module at a time; each module ends in a git tag (m00 ... m14).
 - `packages/` holds shared code (core client, MCP server, evals). Every framework module imports from here.
 - `frameworks/<name>/` is one uv workspace member per framework. Keep framework deps out of `packages/`.
 - `labs/mNN-*/README.md` is the lab guide for each module.
+- `sample_repo/` is ShopLite, RepoPilot's practice target. Its bugs are planted on purpose: never fix them in `main`.
 
 ## Rules
 - Python 3.12+, type hints, small functions. Keep lab code short and readable: it is teaching material.

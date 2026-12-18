@@ -44,7 +44,8 @@ uv run pytest -m live    # calls each provider once
 
 ## 6. Your first Claude Code task
 Open the repo in Cursor, start `claude` in the terminal, and ask:
-> Add a `--provider` option to `agentic-check` so I can check one provider at a time. Add a test.
+> Add a `--json` flag to `agentic-check` that prints one JSON object per provider
+> (provider, model, status, reply) instead of the text lines. Add a test.
 
 Review the diff before accepting it. You'll do this a lot more in M12.
 

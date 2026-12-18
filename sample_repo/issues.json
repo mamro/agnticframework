@@ -1,0 +1,17 @@
+[
+  {
+    "number": 1,
+    "title": "Login fails on Safari",
+    "body": "On my iPhone (Safari 18) the login page says 'Unsupported browser'. Chrome works fine."
+  },
+  {
+    "number": 2,
+    "title": "Cart total is wrong with a discount",
+    "body": "Two items at $19.99 with a 10% discount show $3.59 instead of $35.98."
+  },
+  {
+    "number": 3,
+    "title": "Add a dark mode",
+    "body": "It would be great to have a dark theme for the shop pages."
+  }
+]
