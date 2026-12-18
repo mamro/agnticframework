@@ -12,7 +12,7 @@
 ```bash
 git clone https://github.com/mamro/agnticframework
 cd agnticframework
-git checkout m00
+git checkout m00-setup
 uv sync
 ```
 
@@ -25,12 +25,14 @@ Fill in `ANTHROPIC_API_KEY`, `OPENAI_API_KEY` and `GEMINI_API_KEY`. `.env` is gi
 ## 4. Check your setup
 ```bash
 uv run agentic-check
+uv run python -m agentic_core.check
 ```
 Expected: one `ok` line per provider whose key you added.
 
 ## 5. Run the tests
 ```bash
 uv run pytest            # free, offline
+uv run python -m agentic_core.check
 uv run pytest -m live    # calls each provider once
 ```
 
