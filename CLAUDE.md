@@ -9,6 +9,7 @@ one module at a time; each module ends in a git tag (m00 ... m14).
 - Live tests (spend real tokens): `uv run pytest -m live`
 - Lint and format: `uv run ruff check . && uv run ruff format .`
 - Check API keys: `uv run agentic-check`
+- If a `uv run <script>` call fails with a permission error on this machine, use `uv run python -m <module>` instead (e.g. `uv run python -m pytest`, `uv run python -m agentic_core.check`).
 
 ## Layout
 - `packages/` holds shared code (core client, MCP server, evals). Every framework module imports from here.

@@ -1,3 +1,5 @@
+from types import SimpleNamespace
+
 import pytest
 from agentic_core.models import MissingKeyError, ModelClient
 from agentic_core.settings import Settings
@@ -34,3 +36,25 @@ def test_live_round_trip(provider):
     if not client.settings.api_key(provider):
         pytest.skip(f"no {provider} key")
     assert client.ask("Reply with exactly: ready", provider=provider, max_tokens=2000)
+
+
+@pytest.mark.parametrize(
+    ("model", "beta"), [("claude-haiku-5-5", False), ("claude-opus-5-5", True)]
+)
+def test_fallbacks_only_on_supported_models(monkeypatch, model, beta):
+    import anthropic
+    from agentic_core.models import _ask_anthropic
+
+    used = []
+    reply = SimpleNamespace(
+        stop_reason="end_turn", content=[SimpleNamespace(type="text", text="ok")]
+    )
+
+    def fake_client(api_key):
+        plain = SimpleNamespace(create=lambda **kw: used.append("plain") or reply)
+        betas = SimpleNamespace(create=lambda **kw: used.append("beta") or reply)
+        return SimpleNamespace(messages=plain, beta=SimpleNamespace(messages=betas))
+
+    monkeypatch.setattr(anthropic, "Anthropic", fake_client)
+    assert _ask_anthropic("k", model, "hi", None, 100) == "ok"
+    assert used == ["beta" if beta else "plain"]

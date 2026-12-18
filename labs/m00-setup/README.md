@@ -12,9 +12,10 @@
 ```bash
 git clone https://github.com/mamro/agnticframework
 cd agnticframework
-git checkout m00
+git switch -c lab/m00   # your own work branch, off main
 uv sync
 ```
+`main` is always the latest course code. Tags such as `m00` are read-only snapshots of the repo at the end of each module; look at them, don't commit to them.
 
 ## 3. Add your API keys
 ```bash
@@ -27,6 +28,13 @@ Fill in `ANTHROPIC_API_KEY`, `OPENAI_API_KEY` and `GEMINI_API_KEY`. `.env` is gi
 uv run agentic-check
 ```
 Expected: one `ok` line per provider whose key you added.
+
+> **If `uv run <tool>` fails with a permission error**, run the same module through Python instead. This works for every command in the course:
+> ```bash
+> uv run python -m agentic_core.check   # instead of uv run agentic-check
+> uv run python -m pytest               # instead of uv run pytest
+> uv run python -m ruff check .         # instead of uv run ruff check .
+> ```
 
 ## 5. Run the tests
 ```bash
